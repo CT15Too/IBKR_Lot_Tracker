@@ -226,7 +226,7 @@
     </div>
     <div class="controls">
       <span class="meta" id="lastFetched">—</span>
-      <button id="refreshPricesBtn" title="Fetches current prices from Yahoo Finance (~15min delayed). Auto-refreshes every 60 seconds.">↻ Prices</button>
+      <button id="refreshPricesBtn" title="Fetches current prices from Yahoo Finance (~15min delayed).">↻ Prices</button>
       <button id="refreshLotsBtn" class="primary" title="Pulls a fresh lot report from IBKR Flex Web Service. Auto-refreshes every 15 minutes (IBKR's own cadence).">⇩ Refresh from IBKR</button>
       <button id="settingsBtn" aria-haspopup="dialog">Settings</button>
       <button id="themeToggle" class="icon" title="Toggle theme">◐</button>
@@ -815,10 +815,6 @@ themeToggle.addEventListener('click', () => {
   const current = document.documentElement.getAttribute('data-theme');
   document.documentElement.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
 });
-
-// Auto-refresh prices every 60s (Yahoo Finance cache TTL)
-const PRICE_POLL_MS = 60_000;
-setInterval(() => { if (document.visibilityState === 'visible') loadLots(true); }, PRICE_POLL_MS);
 
 // Auto-refresh IBKR lots every 15 min — backend enforces cooldown, 429 is swallowed silently
 const IBKR_POLL_MS = 15 * 60_000;
